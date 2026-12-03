@@ -1,0 +1,60 @@
+import math
+
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def __repr__(self):
+        return f"Rectangle(width={self.width}, height={self.height})"
+
+    def set_width(self, x):
+        self.width = x
+
+    def set_height(self, x):
+        self.height = x
+
+    def get_area(self):
+        return self.width * self.height
+
+    def get_perimeter(self):
+        return 2*(self.width + self.height)
+
+    def get_diagonal(self):
+        return math.sqrt((self.width**2) + (self.height**2))
+
+    def get_picture(self):
+        if self.width > 50 or self.height > 50:
+            return f"Too big for picture."
+        
+        shape = ""
+        for layer in range(self.height):
+            for thick in range(self.width):
+                shape += '*'
+            shape += '\n'
+        return shape
+
+    def get_amount_inside(self, shape):
+        return (self.width//shape.width) * (self.height//shape.height)
+
+
+class Square(Rectangle):
+    def __init__(self, length):
+        super().__init__(length, length)
+
+    def __repr__(self):
+        return f"Square(side={self.width})"
+    
+    def set_width(self, x):
+        self.width = x
+        self.height = x
+    
+    def set_height(self, x):
+        self.width = x
+        self.height = x
+    
+    def set_side(self, x):
+        self.width = x
+        self.height = x
+
+    
